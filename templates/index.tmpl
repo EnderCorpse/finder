@@ -79,6 +79,28 @@
         {{.items}}
     {{end}}
 </div>
+<script>
+    (() =>{
+        'use strict'
+
+        async function loadData() {
+            try {
+                const res = await fetch("/items", {
+                    method: "GET",
+                    headers: { "Content-Type": "application/json"},
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                console.log(data)
+
+
+        } catch (err)  {
+        console.error("Error loading more:", err);
+        } }
+        loadData()
+
+    })()
+</script>
 </body>
 </html>
     
